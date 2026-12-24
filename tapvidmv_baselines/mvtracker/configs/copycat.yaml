@@ -1,0 +1,10 @@
+# @package _global_
+# Static 3D query baseline; after query lifting, no dense tracker inference is needed.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.copycat.CopyCat
+
+evaluation:
+  interp_shape: null  # CopyCat does not consume dense RGB-D tensors.

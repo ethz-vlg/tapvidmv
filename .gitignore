@@ -1,0 +1,6 @@
+tapvidmv_dataset/
+tapvidmv_predictions/
+checkpoints/
+logs/
+__pycache__/
+*.DS_Store

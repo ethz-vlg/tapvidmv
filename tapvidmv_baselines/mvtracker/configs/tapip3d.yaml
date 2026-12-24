@@ -1,0 +1,22 @@
+# @package _global_
+# TAPIP3D consumes the supplied reconstruction and predicts world-space tracks.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.TAPIP3DWrapper
+    ckpt: checkpoints/tapip3d_final.pth
+    num_iters: 6
+    grid_size: 40
+    resolution_factor: null  # null keeps the adapter's 384x512 input; 1 -> 384x512, 2 -> 543x724
+
+evaluation:
+  predictor_settings:
+    kubric:
+      visibility_threshold: 0.01
+    dex_ycb:
+      visibility_threshold: 0.01
+    panoptic:
+      visibility_threshold: 0.01

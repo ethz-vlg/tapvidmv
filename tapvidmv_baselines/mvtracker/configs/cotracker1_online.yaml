@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.CoTrackerOnlineWrapper
+    model_name: cotracker2v1_online
+    grid_size: 10

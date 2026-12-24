@@ -1,0 +1,5 @@
+# @package _global_
+defaults:
+  - mvtracker
+
+restore_ckpt_path: checkpoints/mvtracker_200000_june2025_cleandepth.pth

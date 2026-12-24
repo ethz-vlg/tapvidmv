@@ -1,0 +1,16 @@
+# @package _global_
+# DELTA runs independently in each track's query view through the monocular adapter.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.DELTAWrapper
+    ckpt: checkpoints/densetrack3d.pth
+    upsample_factor: 4
+    grid_size: 0
+    return_2d_track: false
+
+evaluation:
+  interp_shape: null  # DELTA performs its own fixed 384x512 resize.

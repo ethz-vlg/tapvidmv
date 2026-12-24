@@ -1,0 +1,1 @@
+"""OmniX TAPVid-MV adapter."""

@@ -1,0 +1,70 @@
+TAPVid-MV License
+=================
+
+Copyright (c) 2026 The TAPVid-MV Authors.
+
+1. Code, Annotations, and Original Assets (Non-Commercial)
+----------------------------------------------------------
+
+Unless otherwise noted below, all original code, benchmark annotations,
+evaluation scripts, and original assets in this repository are licensed under
+the Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0).
+
+You are free to:
+  - Share: copy and redistribute the material in any medium or format.
+  - Adapt: remix, transform, and build upon the material.
+
+Under the following terms:
+  - Attribution: You must give appropriate credit (e.g. by citing the TAPVid-MV
+    paper), provide a link to the license, and indicate if changes were made.
+  - NonCommercial: You may not use the material for commercial purposes.
+
+The full legal text of CC BY-NC 4.0 is available at:
+  https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+
+2. Dataset Subset License Requirements
+--------------------------------------
+
+TAPVid-MV builds upon and pairs annotations with multiple underlying datasets.
+In addition to the non-commercial terms above, any download, use, or
+redistribution of a TAPVid-MV subset is strictly subject to the license and
+terms of use of its corresponding source dataset. Users are responsible for
+reviewing and complying with the applicable upstream license for every subset
+they use:
+
+  - DROID: Governed by the DROID dataset license and terms of use.
+  - EgoExo4D: Governed by the Ego-Exo4D License Agreement.
+  - Harmony4D: Governed by the Harmony4D dataset license and terms of use.
+  - PACE: Governed by the PACE dataset license and terms of use.
+  - Hi4D / Hi4D-static: Governed by the ETH Zurich Hi4D Academic Non-Commercial
+    License (distributed separately via ETH Zurich AIT; see data/README.md and
+    https://hi4d.ait.ethz.ch).
+  - Waymo: Governed by the Waymo Dataset License Agreement for Non-Commercial
+    Use.
+  - Perpetua: Licensed under CC BY-NC 4.0; see https://github.com/J999UCL/perpetua
+    for generator code and procedural asset license terms.
+
+Where an upstream subset license is more restrictive than CC BY-NC 4.0, the
+more restrictive terms take precedence for that subset.
+
+
+3. Third-Party Baselines and Checkpoints
+----------------------------------------
+
+External baseline repositories, model weights, and third-party dependencies
+referenced in this repository (e.g. in docs/BASELINES.md) are not covered by
+this license and remain subject to their respective upstream licenses.
+
+
+4. Disclaimer of Warranty
+-------------------------
+
+THE SOFTWARE, BENCHMARK, AND DATA ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES,
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE,
+ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR DATA OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE OR DATA.

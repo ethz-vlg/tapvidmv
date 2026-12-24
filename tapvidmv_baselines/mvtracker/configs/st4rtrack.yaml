@@ -1,0 +1,15 @@
+# @package _global_
+# St4RTrack predicts monocular world tracks from its own RGB reconstruction.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.St4RTrackWrapper
+    hf_model: yupengchengg147/St4RTrack
+    image_size: 512
+    batch_size: 1
+
+evaluation:
+  interp_shape: null  # St4RTrack applies one 512-pixel long-side policy on every dataset.

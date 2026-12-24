@@ -1,0 +1,11 @@
+# @package _global_
+# track_on runs independently in each track's query view through the
+# monocular adapter; the wrapper loads its own checkpoint. Requires the
+# dedicated trackon conda env (gated DINOv3 backbone + compiled mmcv ops).
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.TrackOnWrapper

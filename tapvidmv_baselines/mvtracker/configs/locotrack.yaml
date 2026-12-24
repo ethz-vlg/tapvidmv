@@ -1,0 +1,10 @@
+# @package _global_
+# LocoTrack runs independently in each track's query view through the monocular adapter.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.LocoTrackWrapper
+    model_size: base

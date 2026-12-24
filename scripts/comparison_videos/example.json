@@ -1,0 +1,47 @@
+{
+  "sequence_path": "${DATASET_ROOT}/hi4d/pair14_dance14",
+  "title": "Hi4D · pair14_dance14",
+  "resolution": 512,
+  "stride": 2,
+  "track_count": 20,
+  "seed": 72,
+  "up": [0, 0, 1],
+  "alignment": "pointmap",
+  "render": {
+    "output_size": [3840, 2160],
+    "cell_size": [1440, 1080],
+    "samples": 16,
+    "subframes": 2,
+    "fps": 30
+  },
+  "methods": [
+    {"id": "gt", "name": "Ground truth"},
+    {
+      "id": "tapip3d", "name": "TAPIP3D + VGGT-Ω",
+      "prediction": "${PREDICTIONS_ROOT}/reconstruction__tapip3d__vggt_omega/hi4d/pair14_dance14",
+      "metrics": "${METRICS_ROOT}/reconstruction__tapip3d__vggt_omega/hi4d/pair14_dance14/metrics.json",
+      "cache_root": "${PREDICTIONS_ROOT}/_reconstruction_cache", "source": "vggt_omega"
+    },
+    {
+      "id": "mvtracker_vggt", "name": "MVTracker + VGGT-Ω",
+      "prediction": "${PREDICTIONS_ROOT}/reconstruction__mvtracker_finetuned__vggt_omega/hi4d/pair14_dance14",
+      "metrics": "${METRICS_ROOT}/reconstruction__mvtracker_finetuned__vggt_omega/hi4d/pair14_dance14/metrics.json",
+      "cache_root": "${PREDICTIONS_ROOT}/_reconstruction_cache", "source": "vggt_omega"
+    },
+    {
+      "id": "vdpm", "name": "V-DPM",
+      "prediction": "${PREDICTIONS_ROOT}/vdpm/hi4d/pair14_dance14",
+      "metrics": "${METRICS_ROOT}/vdpm/hi4d/pair14_dance14/metrics.json"
+    },
+    {
+      "id": "4rc", "name": "4RC",
+      "prediction": "${PREDICTIONS_ROOT}/4rc/hi4d/pair14_dance14",
+      "metrics": "${METRICS_ROOT}/4rc/hi4d/pair14_dance14/metrics.json"
+    },
+    {
+      "id": "omnix", "name": "OmniX",
+      "prediction": "${PREDICTIONS_ROOT}/omnix/hi4d/pair14_dance14",
+      "metrics": "${METRICS_ROOT}/omnix/hi4d/pair14_dance14/metrics.json"
+    }
+  ]
+}

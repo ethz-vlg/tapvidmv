@@ -1,0 +1,34 @@
+# @package _global_
+# Main MVTracker checkpoint under the shared cross-dataset raster policy.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.mvtracker.mvtracker.MVTracker
+  sliding_window_len: 12
+  stride: 4
+  fmaps_dim: 128
+  add_space_attn: true
+  num_heads: 6
+  hidden_size: 256
+  space_depth: 6
+  time_depth: 6
+  num_virtual_tracks: 64
+  use_flash_attention: true
+  corr_n_groups: 1
+  corr_n_levels: 4
+  corr_neighbors: 16
+  corr_add_neighbor_offset: true
+  corr_add_neighbor_xyz: false
+  corr_filter_invalid_depth: false   # slower, but would make sure points with invalid depth are not considered in corr
+
+restore_ckpt_path: checkpoints/mvtracker_200000_june2025.pth
+
+evaluation:
+  interp_shape: null  # The loader already serves the evaluation resolution.
+
+  predictor_settings:
+    generic:
+      visibility_threshold: 0.01
+      grid_size: 10
+      n_grids_per_view: 1

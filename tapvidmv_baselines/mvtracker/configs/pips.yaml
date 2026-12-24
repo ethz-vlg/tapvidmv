@@ -1,0 +1,10 @@
+# @package _global_
+# pips runs independently in each track's query view through the
+# monocular adapter; the wrapper loads its own checkpoint.
+defaults:
+  - default
+
+model:
+  _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.MonocularToMultiViewAdapter
+  model:
+    _target_: tapvidmv.tapvidmv_baselines.mvtracker.models.core.monocular_baselines.PipsWrapper

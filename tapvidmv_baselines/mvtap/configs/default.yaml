@@ -1,0 +1,38 @@
+paths:
+  repo: MV-TAP
+  checkpoint: checkpoints/mvtap.ckpt
+
+model:
+  model_resolution_H: null
+  model_resolution_W: null
+  window_len: 16
+  stride: 4
+  corr_radius: 3
+  corr_levels: 4
+  num_virtual_tracks: 64
+  hidden_dim: 256
+  latent_dim: 128
+  use_checkpoint: false
+  view_att: true
+  use_cam_embed: true
+  bilinear_mode: border
+
+inference:
+  iters: 4
+  visibility_threshold: 0.6
+  bidirectional: true
+
+support:
+  points_per_timestep: 4
+  depth_rel_tol: 0.01
+
+# Non-oracle query-view selection: a query backprojected with the source depth
+# counts as visible in another view when the source depth there agrees within
+# this relative tolerance. Looser than support.depth_rel_tol because a missed
+# view only degrades toward single-view tracking, while support points must be
+# exact correspondences.
+query_view:
+  depth_rel_tol: 0.05
+
+lift:
+  reprojection_threshold_px: 4.0

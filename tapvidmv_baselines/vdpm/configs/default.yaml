@@ -1,0 +1,13 @@
+paths:
+  repo: vdpm
+  checkpoint: checkpoints/vdpm_model.pt
+
+model:
+  decoder_depth: 4
+
+preprocess:
+  target_size: 518
+  patch_size: 14
+
+inference:
+  confidence_min: 0.0
